@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'Acquisition : Agadir Social Growth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .day-btn.active {
+            background-color: #ea580c;
+            color: white;
+            border-color: #ea580c;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #fafaf9; 
+            color: #292524;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals with Terracotta Accents (Stone-50 background, Stone-800 text, Orange-600/700 accents) -->
+    <!-- Application Structure Plan: Dashboard structure. Section 1 introduces the localized market context (Agadir/Morocco) to justify the strategy. Section 2 breaks down the 3 pillars. Section 3 is an interactive 15-day roadmap to easily consume the daily execution tasks without overwhelming the user. Section 4 projects the results of the ad strategy. This structure transforms a static text plan into an actionable, daily operating system. -->
+    <!-- Visualization & Content Choices: Market Context -> Inform -> Donut Chart (Chart.js) showing local conversion channels. Strategy -> Inform -> Interactive Cards. 15-Day Plan -> Organize/Explore -> Dynamic UI rendering day-by-day content via JS. Ads Projection -> Change/Trend -> Line Chart (Chart.js) tracking Reach vs ROI. No SVG or Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <header class="mb-12 border-b border-stone-200 pb-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-extrabold text-stone-900 tracking-tight">Agadir Growth OS 🚀</h1>
+                <p class="mt-2 text-lg text-stone-600 max-w-2xl">Plan d'action agressif 15 jours : Visibilité, Leads & Closing pour Agence Social Media locale.</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-4 text-sm font-medium">
+                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">🎯 Objectif : 2-5 Clients</span>
+                <span class="bg-stone-200 text-stone-800 px-3 py-1 rounded-full">💰 Budget Ads : 1200 DH Total</span>
+            </div>
+        </header>
+
+        <section class="mb-16">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-stone-900 flex items-center gap-2">🌍 1. Analyse du Marché (Agadir & Maroc)</h2>
+                <p class="mt-2 text-stone-600">Comprendre le comportement local est crucial. À Agadir, la confiance se gagne par la preuve visuelle et le contact direct. Cette section explique pourquoi la stratégie d'audit agressif fonctionne parfaitement sur ce marché.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-semibold mb-4 text-center">Canaux de Closing Privilégiés (B2B Local)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-orange-50 rounded-xl border border-orange-100">
+                        <h4 class="font-bold text-orange-900 mb-1">🧠 Psychologie du commerçant Gadiris</h4>
+                        <p class="text-sm text-orange-800">Méfiance envers les agences traditionnelles qui vendent du "vent" (likes). Ils veulent du concret : des clients franchissant la porte. L'audit vidéo frappe là où ça fait mal (leur contenu actuel) et montre immédiatement votre expertise.</p>
+                    </div>
+                    <div class="p-4 bg-stone-100 rounded-xl">
+                        <h4 class="font-bold text-stone-900 mb-1">💬 Le rôle de la Darija & du DM</h4>
+                        <p class="text-sm text-stone-700">Le contenu doit être un mix de professionnalisme (stratégie) et de proximité (Darija). Le closing ne se fait pas sur un site web, il se fait en DM Instagram suivi d'un appel WhatsApp ou d'un café physique.</p>
+                    </div>
+                    <div class="p-4 bg-stone-100 rounded-xl">
+                        <h4 class="font-bold text-stone-900 mb-1">💸 Budget & Perception</h4>
+                        <p class="text-sm text-stone-700">L'offre "START PRO à 2990 DH" est un excellent prix d'appel psychologique au Maroc. C'est un risque perçu comme faible pour un restaurant ou un salon de beauté si le ROI (retour sur investissement) est clairement démontré.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-stone-900">💣 2. La Stratégie Globale (Les 3 Piliers)</h2>
+                <p class="mt-2 text-stone-600">Le système repose sur la synergie de trois actions quotidiennes. Ne jamais faire l'un sans l'autre.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 hover:border-orange-400 transition-colors">
+                    <div class="text-3xl mb-3">🔥</div>
+                    <h3 class="text-xl font-bold mb-2">Pilier 1 : Viralité</h3>
+                    <p class="text-sm text-stone-600 mb-4">Hard truths, critiques de business locaux, audits choc. Format ultra court.</p>
+                    <ul class="text-sm space-y-1 text-stone-700 font-medium">
+                        <li>✔️ 7-15 secondes max</li>
+                        <li>✔️ Hook dans les 2 premières sec</li>
+                        <li>✔️ Objectif : Attention & Reach massif</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 hover:border-orange-400 transition-colors">
+                    <div class="text-3xl mb-3">🧠</div>
+                    <h3 class="text-xl font-bold mb-2">Pilier 2 : Autorité</h3>
+                    <p class="text-sm text-stone-600 mb-4">Analyses Instagram, éducation marketing, breakdowns techniques. Format moyen.</p>
+                    <ul class="text-sm space-y-1 text-stone-700 font-medium">
+                        <li>✔️ 20-45 secondes</li>
+                        <li>✔️ Sous-titres obligatoires</li>
+                        <li>✔️ Objectif : Prouver l'expertise</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 hover:border-orange-400 transition-colors">
+                    <div class="text-3xl mb-3">💰</div>
+                    <h3 class="text-xl font-bold mb-2">Pilier 3 : Conversion</h3>
+                    <p class="text-sm text-stone-600 mb-4">Appel à l'action clair, offres irrésistibles, audits gratuits en Message Privé.</p>
+                    <ul class="text-sm space-y-1 text-stone-700 font-medium">
+                        <li>✔️ CTA à chaque vidéo</li>
+                        <li>✔️ Stratégie DM proactive</li>
+                        <li>✔️ Objectif : Générer des Leads & Clients</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-stone-900">📅 3. Plan d'Exécution 15 Jours</h2>
+                <p class="mt-2 text-stone-600">Sélectionnez un jour pour voir les actions exactes à réaliser. 2 Reels par jour + Routine de prospection.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="w-full lg:w-1/3">
+                    <div class="grid grid-cols-5 lg:grid-cols-3 gap-2" id="calendar-grid">
+                        
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-2/3">
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-stone-200" id="day-details">
+                        <div class="text-center text-stone-400 py-12">
+                            Sélectionnez un jour pour afficher les détails du plan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <h2 class="text-2xl font-bold text-stone-900 mb-2">📈 4. Stratégie Ads & Projection</h2>
+                <p class="mt-2 text-stone-600 mb-6">Un budget de 80 DH/jour utilisé stratégiquement pour amplifier les contenus clés et pousser à la conversion.</p>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-semibold mb-4 text-center">Projection : Reach vs Leads (15 Jours)</h3>
+                    <div class="chart-container">
+                        <canvas id="adsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold text-stone-900 mb-2">💬 5. Opérations de Conversion</h2>
+                <p class="mt-2 text-stone-600 mb-6">Le contenu attire, ces scripts ferment les ventes.</p>
+
+                <div class="bg-stone-900 text-stone-100 p-6 rounded-2xl shadow-sm">
+                    <h3 class="text-lg font-bold text-orange-400 mb-3">Script DM Principal (Le plus important)</h3>
+                    <p class="text-sm mb-4 opacity-80">À envoyer APRÈS avoir publié un audit ou interagi avec un prospect chaud :</p>
+                    <blockquote class="border-l-4 border-orange-500 pl-4 italic text-lg font-medium">
+                        "Salut ! J’ai vu le compte de ton [Type de Business], tu as un énorme potentiel mais tu perds clairement des clients tous les jours à cause de ton contenu actuel. Je peux t’aider à corriger ça rapidement. Dis-moi si tu veux qu'on en discute."
+                    </blockquote>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-bold text-stone-900 mb-3">Stratégie Commentaire (1 par jour)</h3>
+                    <p class="text-sm text-stone-600 mb-3">Ciblez un business local à Agadir. Ne dites pas "Nice pic". Soyez clivant et expert :</p>
+                    <div class="p-3 bg-stone-50 rounded border border-stone-200 font-mono text-sm text-stone-800">
+                        "Très beau produit, mais tu perds des ventes à cause du hook de cette vidéo et l'absence d'offre claire à la fin. Dommage !"
+                    </div>
+                    <p class="text-xs text-stone-500 mt-2">→ Crée de la curiosité. Le propriétaire va cliquer sur votre profil.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center pb-12 pt-8 border-t border-stone-200 text-stone-500 font-medium">
+            "Tu ne fais pas du contenu… tu construis un système d’acquisition clients." 💣
+        </footer>
+
+    </div>
+
+    <script>
+        const planData = [
+            {
+                day: 1,
+                title: "Le Choc Initial",
+                ads: "Boost Reel 1 (80 DH) - Objectif: Visibilité Locale",
+                reel1: {
+                    type: "Viral",
+                    hook: "Ton business ne fait pas de ventes pour une raison simple…",
+                    desc: "Vidéo face caméra très dynamique. Explique que l'esthétique ne suffit plus, il faut de la psychologie."
+                },
+                reel2: {
+                    type: "Audit",
+                    hook: "Analyse Restaurant Agadir",
+                    desc: "Prendre un resto connu localement. Pointer le problème de leur contenu (ex: que des photos de plats sans ambiance) + CTA 'Je fais 3 audits gratuits cette semaine en DM'."
+                }
+            },
+            {
+                day: 2,
+                title: "Démystifier les Mythes",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Instagram ne te shadowban pas…",
+                    desc: "Hard truth: Ton contenu est juste ennuyeux. Secouer l'audience."
+                },
+                reel2: {
+                    type: "Autorité",
+                    hook: "Comment transformer une vue en client",
+                    desc: "Vidéo éducative (20-45s). Expliquer le tunnel : Hook -> Valeur -> Offre -> DM."
+                }
+            },
+            {
+                day: 3,
+                title: "Qualité vs Quantité",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Poster tous les jours ne sert à rien",
+                    desc: "Si c'est pour poster de la médiocrité. Mieux vaut 3 posts ultra-stratégiques."
+                },
+                reel2: {
+                    type: "Audit",
+                    hook: "Audit Café + Émotion Marketing",
+                    desc: "Prendre un café local. Expliquer qu'ils vendent du café au lieu de vendre l'expérience/le lieu de rencontre."
+                }
+            },
+            {
+                day: 4,
+                title: "Cibler la Douleur",
+                ads: "Boost Reel 2 (80 DH) - Objectif: Interaction/Leads",
+                reel1: {
+                    type: "Viral",
+                    hook: "Pourquoi tes reels font 200 vues",
+                    desc: "Explication technique simple: pas de rétention, pas de watch time. Le hook est mauvais."
+                },
+                reel2: {
+                    type: "Audit",
+                    hook: "Audit Salon de Coiffure + Transformation",
+                    desc: "Critique forte: Arrêtez les photos de dos, montrez la transformation et la réaction de la cliente."
+                }
+            },
+            {
+                day: 5,
+                title: "Branding vs Vente",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Ton logo ne vend rien",
+                    desc: "Personne ne se soucie de ton identité visuelle si ton offre n'est pas claire."
+                },
+                reel2: {
+                    type: "Autorité",
+                    hook: "Comment créer un contenu qui vend",
+                    desc: "Tutoriel rapide: Structure d'un post de vente (Problème local + Solution + Preuve + CTA)."
+                }
+            },
+            {
+                day: 6,
+                title: "Positionnement Expert",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Les agences marketing te mentent",
+                    desc: "Attaque sur l'industrie. Les likes ne paient pas le loyer. Focus sur le ROI."
+                },
+                reel2: {
+                    type: "Audit",
+                    hook: "Audit Salle de Gym + Stratégie",
+                    desc: "Critique des vidéos de machines. Focus sur la communauté et la transformation physique."
+                }
+            },
+            {
+                day: 7,
+                title: "Le Premier Push Commercial",
+                ads: "Boost Reel 2 (80 DH) - Objectif: Messages (DM)",
+                reel1: {
+                    type: "Viral",
+                    hook: "Tu perds des clients sans le savoir",
+                    desc: "Mettre en évidence les erreurs de bio Instagram et d'absence de liens/contacts clairs."
+                },
+                reel2: {
+                    type: "Conversion",
+                    hook: "Présentation OFFRE Agence",
+                    desc: "Lancement public du pack 'START PRO 2990 DH'. Expliquer exactement le ROI attendu. CTA direct en DM."
+                }
+            },
+            {
+                day: 8,
+                title: "Le Secret de l'Algo",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Instagram choisit les vidéos virales comme ça",
+                    desc: "Explication de l'algorithme (Shares & Saves > Likes)."
+                },
+                reel2: {
+                    type: "Audit",
+                    hook: "Audit Boutique de Vêtements",
+                    desc: "Critique des photos mannequins statiques. Pousser au Storytelling (comment styler une pièce)."
+                }
+            },
+            {
+                day: 9,
+                title: "La Friction d'Achat",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Pourquoi ton audience n’achète pas",
+                    desc: "Manque de confiance, offre confuse, ou processus d'achat trop long (friction)."
+                },
+                reel2: {
+                    type: "Autorité",
+                    hook: "Script DM pour convertir",
+                    desc: "Partager GRATUITEMENT un script de vente en DM pour les commerçants. Énorme valeur perçue."
+                }
+            },
+            {
+                day: 10,
+                title: "La Preuve Sociale",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Ce business local peut doubler ses ventes",
+                    desc: "Hook mystérieux. Pointer un business avec un fort potentiel mais un marketing nul."
+                },
+                reel2: {
+                    type: "Conversion",
+                    hook: "Cas d'Étude + Avant/Après",
+                    desc: "Montrer des résultats (même petits) d'une stratégie appliquée. Preuve visuelle du ROI."
+                }
+            },
+            {
+                day: 11,
+                title: "L'Échelle de Valeur",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Les petites agences échouent pour ça",
+                    desc: "Parce qu'elles ne font que de l'esthétique, pas de l'acquisition système."
+                },
+                reel2: {
+                    type: "Conversion",
+                    hook: "Présentation Pack GROWTH PRO",
+                    desc: "Upsell. Présenter l'offre supérieure de l'agence pour les business plus établis."
+                }
+            },
+            {
+                day: 12,
+                title: "Le Vrai Métrique",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Tu n’as pas besoin de followers",
+                    desc: "Tu as besoin d'une audience qualifiée locale. 1000 gadiris valent mieux que 100k indiens."
+                },
+                reel2: {
+                    type: "Audit",
+                    hook: "Audit Business Local + Critique Forte",
+                    desc: "Audit très tranchant. Clivant. Fait réagir dans les commentaires."
+                }
+            },
+            {
+                day: 13,
+                title: "Démystifier les Ads",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "80% du marketing est inutile",
+                    desc: "Focus sur la loi de Pareto (20% d'efforts = 80% de résultats). Couper le superflu."
+                },
+                reel2: {
+                    type: "Autorité",
+                    hook: "Ads Strategy 80 DH/jour expliquée",
+                    desc: "Dévoiler une partie de votre propre secret. Éduquer le client sur la puissance du retargeting local."
+                }
+            },
+            {
+                day: 14,
+                title: "Vision & Projection",
+                ads: false,
+                reel1: {
+                    type: "Viral",
+                    hook: "Si je gérais ton Instagram…",
+                    desc: "Format POV (Point of View). Les 3 premières choses que je changerais."
+                },
+                reel2: {
+                    type: "Conversion",
+                    hook: "Présentation PACK DOMINATION",
+                    desc: "L'offre ultime. Pour les business qui veulent écraser la concurrence locale."
+                }
+            },
+            {
+                day: 15,
+                title: "Le Grand Closing",
+                ads: "Boost Reel 2 (80 DH) - Objectif: MAXIMUM DE DM",
+                reel1: {
+                    type: "Viral",
+                    hook: "Si tu ignores ça, ton business reste petit",
+                    desc: "Avertissement final sur l'évolution du marché et la nécessité de s'adapter."
+                },
+                reel2: {
+                    type: "Conversion (TRÈS IMPORTANT)",
+                    hook: "Offre Finale + Ouverture DM",
+                    desc: "Call to action massif : 'Je prends les 3 derniers clients ce mois-ci. Audit gratuit en DM maintenant. Let's go.' Clôture de la séquence."
+                }
+            }
+        ];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            planData.forEach((dayData) => {
+                const btn = document.createElement('button');
+                btn.className = `day-btn w-full text-left py-3 px-4 rounded-xl border border-stone-200 font-bold text-stone-700 hover:bg-orange-50 hover:border-orange-300 transition-all focus:outline-none mb-2 lg:mb-0 shadow-sm`;
+                btn.innerHTML = `Jour ${dayData.day} <span class="block text-xs font-normal text-stone-500 truncate">${dayData.ads ? '🔥 Boost Ads' : 'Organique'}</span>`;
+                btn.onclick = () => selectDay(dayData.day, btn);
+                grid.appendChild(btn);
+            });
+            
+            selectDay(1, grid.firstChild);
+        }
+
+        function selectDay(dayNum, btnElement) {
+            document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+
+            const data = planData.find(d => d.day === dayNum);
+            const detailsContainer = document.getElementById('day-details');
+            
+            let adsBadge = data.ads 
+                ? `<div class="inline-block bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full font-bold mb-4 border border-red-200">💰 Stratégie Ads : ${data.ads}</div>` 
+                : `<div class="inline-block bg-stone-100 text-stone-600 text-xs px-3 py-1 rounded-full font-bold mb-4 border border-stone-200">🌱 100% Organique</div>`;
+
+            detailsContainer.innerHTML = `
+                <div class="flex justify-between items-start border-b border-stone-100 pb-4 mb-6">
+                    <div>
+                        <h3 class="text-3xl font-extrabold text-stone-900">Jour ${data.day}</h3>
+                        <p class="text-lg text-orange-600 font-medium">${data.title}</p>
+                    </div>
+                    ${adsBadge}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-stone-50 p-5 rounded-xl border border-stone-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-bl-lg">MATIN</div>
+                        <h4 class="font-bold text-stone-800 mb-2 flex items-center gap-2">📱 Reel 1 <span class="text-xs bg-stone-200 px-2 py-0.5 rounded text-stone-600">${data.reel1.type}</span></h4>
+                        <p class="text-sm font-bold text-stone-900 mb-2">Hook : "${data.reel1.hook}"</p>
+                        <p class="text-sm text-stone-600">${data.reel1.desc}</p>
+                    </div>
+
+                    <div class="bg-stone-50 p-5 rounded-xl border border-stone-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-stone-800 text-white text-xs font-bold px-2 py-1 rounded-bl-lg">SOIR</div>
+                        <h4 class="font-bold text-stone-800 mb-2 flex items-center gap-2">📱 Reel 2 <span class="text-xs bg-stone-200 px-2 py-0.5 rounded text-stone-600">${data.reel2.type}</span></h4>
+                        <p class="text-sm font-bold text-stone-900 mb-2">Hook : "${data.reel2.hook}"</p>
+                        <p class="text-sm text-stone-600">${data.reel2.desc}</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-stone-100 flex items-center gap-3">
+                    <span class="text-xl">💣</span>
+                    <p class="text-sm text-stone-600"><strong>Action Quotidienne :</strong> Publier le commentaire stratégique sur un compte local + DM les interactions de la veille.</p>
+                </div>
+            `;
+        }
+
+        function initCharts() {
+            const ctxMarket = document.getElementById('marketChart').getContext('2d');
+            new Chart(ctxMarket, {
+                type: 'doughnut',
+                data: {
+                    labels: ['DM Instagram (Froid/Chaud)', 'WhatsApp (Closing)', 'Appel Direct / Physique'],
+                    datasets: [{
+                        data: [50, 35, 15],
+                        backgroundColor: ['#ea580c', '#f97316', '#fed7aa'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 20, font: { family: 'system-ui' } } },
+                        tooltip: { padding: 12, bodyFont: { size: 14 } }
+                    },
+                    cutout: '65%'
+                }
+            });
+
+            const ctxAds = document.getElementById('adsChart').getContext('2d');
+            new Chart(ctxAds, {
+                type: 'line',
+                data: {
+                    labels: ['J1', 'J3', 'J5', 'J7 (Offre)', 'J9', 'J11', 'J13', 'J15 (Closing)'],
+                    datasets: [
+                        {
+                            label: 'Portée Cumulée (Vues)',
+                            data: [2000, 4500, 6000, 15000, 18000, 22000, 25000, 40000],
+                            borderColor: '#cbd5e1',
+                            backgroundColor: 'rgba(203, 213, 225, 0.2)',
+                            yAxisID: 'y',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Leads (DM Entrants)',
+                            data: [1, 2, 4, 15, 18, 22, 25, 45],
+                            borderColor: '#ea580c',
+                            backgroundColor: '#ea580c',
+                            yAxisID: 'y1',
+                            tension: 0.4,
+                            borderWidth: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { padding: 12 }
+                    },
+                    scales: {
+                        y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Vues' } },
+                        y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Leads DM' } }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCalendar();
+            initCharts();
+        });
+    </script>
+</body>
+</html>
